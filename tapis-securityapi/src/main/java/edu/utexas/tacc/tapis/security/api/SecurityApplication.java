@@ -2,20 +2,8 @@ package edu.utexas.tacc.tapis.security.api;
 
 import java.util.ArrayList;
 import java.util.Map;
-
 import javax.ws.rs.ApplicationPath;
-
-import edu.utexas.tacc.tapis.security.api.utils.PrimarySiteInit;
 import org.glassfish.jersey.server.ResourceConfig;
-
-import edu.utexas.tacc.tapis.security.api.utils.TenantInit;
-import edu.utexas.tacc.tapis.security.authz.impl.RoleImpl;
-import edu.utexas.tacc.tapis.security.config.RuntimeParameters;
-import edu.utexas.tacc.tapis.security.secrets.VaultManager;
-import edu.utexas.tacc.tapis.shared.TapisConstants;
-import edu.utexas.tacc.tapis.shared.security.TenantManager;
-import edu.utexas.tacc.tapis.sharedapi.jaxrs.filters.JWTValidateRequestFilter;
-import edu.utexas.tacc.tapis.tenants.client.gen.model.Tenant;
 import io.swagger.v3.jaxrs2.integration.resources.AcceptHeaderOpenApiResource;
 import io.swagger.v3.jaxrs2.integration.resources.OpenApiResource;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
@@ -28,6 +16,16 @@ import io.swagger.v3.oas.annotations.info.License;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import io.swagger.v3.oas.annotations.servers.Server;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import edu.utexas.tacc.tapis.security.api.utils.PrimarySiteInit;
+import edu.utexas.tacc.tapis.security.api.utils.TenantInit;
+import edu.utexas.tacc.tapis.security.authz.impl.RoleImpl;
+import edu.utexas.tacc.tapis.security.config.RuntimeParameters;
+import edu.utexas.tacc.tapis.security.secrets.VaultManager;
+import edu.utexas.tacc.tapis.shared.TapisConstants;
+import edu.utexas.tacc.tapis.shared.security.TenantManager;
+import edu.utexas.tacc.tapis.sharedapi.jaxrs.filters.JWTValidateRequestFilter;
+import edu.utexas.tacc.tapis.tenants.client.gen.model.Tenant;
+import edu.utexas.tacc.tapis.shared.utils.TapisUtils;
 
 /** Main JAX-RS application configuration class. This is the first SK code
  * that executes when the web application is loaded. 
@@ -95,6 +93,10 @@ public class SecurityApplication
             System.exit(1);
         }
         System.out.println("**** SUCCESS:  RuntimeParameters read ****");
+        // Output version information on startup
+        System.out.printf("**** Starting Security Kernel (SK) Service. Version: %s ****%n", TapisUtils.getTapisFullVersion());
+        // Log our config
+        System.out.println(parms.getRuntimeInfo());
 
         // Initialize local error list.
         var errors = new ArrayList<String>(); // cumulative error count
@@ -140,7 +142,9 @@ public class SecurityApplication
             // We actually retrieve the tenant list from the tenant service now
             // to fail fast if we can't access the list.
             String url = parms.getTenantBaseUrl();
+            System.out.printf("**** Getting tenant list for tenants service using URL: %s ****%n", url);
             tenantMap = TenantManager.getInstance(url).getTenants();
+            System.out.printf("**** Got tenant list. List size: %d ****%n", tenantMap.size());
         } catch (Exception e) {
             // We don't depend on the logging subsystem.
             errors.add("**** FAILURE TO INITIALIZE: tapis-securityapi TenantManager ****\n" + e.getMessage());
