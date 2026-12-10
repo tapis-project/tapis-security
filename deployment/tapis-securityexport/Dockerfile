@@ -2,7 +2,7 @@
 # tapis image for securitymigrate services
 #
 # usage:
-#   docker image build -f $BUILD_FILE --build-arg SRVC_JAR=shaded-securitylib.jar --build-arg VER=0.0.1 --build-arg GIT_COMMIT=1234 -t $TAG .
+#   docker image build --pull -f $BUILD_FILE --build-arg SRVC_JAR=shaded-securitylib.jar --build-arg VER=0.0.1 --build-arg GIT_COMMIT=1234 -t $TAG .
 #
 #   $SKEXPORT_PARMS  the command line parameters passed into SkExport
 #

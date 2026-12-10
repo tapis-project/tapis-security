@@ -56,8 +56,8 @@ echo "    unzipping $SRVC.war to ${BUILD_DIR}/${SRVC} "
 unzip $SRVC_DIR/$WAR_NAME.war -d ${BUILD_DIR}/${WAR_NAME}
 
 echo "    building the docker image from deployment/tapis-${SRVC_API}/Dockerfile"
-echo " docker image build -f $BUILD_FILE --build-arg SRVC_WAR=$SRVC.war --build-arg VER=$VER --build-arg GIT_COMMIT=$GIT_COMMIT -t $TAG-$TAPIS_ENV $BUILD_DIR "
-docker image build -f $BUILD_FILE --build-arg SRVC_ROOT=${WAR_NAME} --build-arg VER=$VER --build-arg GIT_COMMIT=$GIT_COMMIT --build-arg BUILD_TIME=$BUILD_TIME -t $TAG$TAPIS_ENV $BUILD_DIR
+echo " docker image build --pull -f $BUILD_FILE --build-arg SRVC_WAR=$SRVC.war --build-arg VER=$VER --build-arg GIT_COMMIT=$GIT_COMMIT -t $TAG-$TAPIS_ENV $BUILD_DIR "
+docker image build --pull -f $BUILD_FILE --build-arg SRVC_ROOT=${WAR_NAME} --build-arg VER=$VER --build-arg GIT_COMMIT=$GIT_COMMIT --build-arg BUILD_TIME=$BUILD_TIME -t $TAG$TAPIS_ENV $BUILD_DIR
 
 echo "    remvoing ${BUILD_DIR}/${SRVC}"
 rm -fr ${BUILD_DIR}/${WAR_NAME}
