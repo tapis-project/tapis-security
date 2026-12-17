@@ -2,7 +2,7 @@
 # tapis image for securitymigrate services
 #
 # usage:
-#   docker image build -f $BUILD_FILE --build-arg SRVC_JAR=shaded-securitylib.jar --build-arg VER=0.0.1 --build-arg GIT_COMMIT=1234 -t $TAG .
+#   docker image build --pull -f $BUILD_FILE --build-arg SRVC_JAR=shaded-securitylib.jar --build-arg VER=0.0.1 --build-arg GIT_COMMIT=1234 -t $TAG .
 #
 #   $SKADMIN_PARMS  the command line parameters passed into SkAdmin
 #
@@ -11,7 +11,7 @@
 #
 #   Tested with Docker version 18.06.0-ce
 ##########################################################################
-FROM eclipse-temurin:21.0.13.1_2-jdk-noble
+FROM eclipse-temurin:25-jdk-noble
 
 ARG VER
 ARG SRVC_JAR
