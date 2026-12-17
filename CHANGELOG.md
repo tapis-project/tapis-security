@@ -9,6 +9,18 @@ You may also reference live-docs based on the openapi specification here:
 https://tapis-project.github.io/live-docs
 
 -----------------------
+## 26Q4.1 - 2026-12-17
+
+Added ability to have permissions on site admin roles.  
+Added role type parameter to all permission checking endpoints.
+
+### New features:
+- None.
+
+### Bug fixes:
+- None.
+
+-----------------------
 ## 26Q4.0 - 2026-11-20
 
 Incremental improvements, security patches in shared libraries.
